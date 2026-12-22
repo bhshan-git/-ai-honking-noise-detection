@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Honking & Noise Pollution Detection — Demo</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#111827;color:#e5e7eb;margin:0;padding:24px}
+h1{color:#f87171}.card{background:#1f2937;border-radius:12px;padding:20px;margin:16px 0}
+button{background:#f87171;border:0;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer}
+.big{font-size:56px;font-weight:800;color:#f87171}li{margin:6px 0}
+</style></head><body>
+<h1>AI Honking & Noise Pollution Detection</h1>
+<p>Live simulated noise dashboard for Satara. <b>SIMULATED DEMO DATA</b></p>
+<div class="card"><h2>City Noise Index</h2><div class="big" id="db">78 dB</div>
+<p>Total honks today: <b id="total">0</b> · Violation reports: <b id="viol">0</b></p>
+<button onclick="honk()">Simulate Honk</button></div>
+<div class="card"><h2>Live Honk Feed</h2><ul id="feed"></ul></div>
+<script>
+const areas=['Powai Naka','Rajwada','Sadar Bazar','Station Road','Karanje','Civil Hospital Road (Silence Zone)'];
+const vehicles=['Car','Bike','Truck','Auto','Bus'];
+let total=0,viol=0;
+function honk(){const area=areas[Math.floor(Math.random()*areas.length)];
+const veh=vehicles[Math.floor(Math.random()*vehicles.length)];
+const db=70+Math.floor(Math.random()*35);
+const plate='MH-11-'+String.fromCharCode(65+Math.random()*26)+String.fromCharCode(65+Math.random()*26)+'-'+(1000+Math.floor(Math.random()*9000));
+total++;if(db>85||area.includes('Silence'))viol++;
+document.getElementById('db').textContent=db+' dB';
+document.getElementById('total').textContent=total;
+document.getElementById('viol').textContent=viol;
+const li=document.createElement('li');
+li.textContent=`${new Date().toLocaleTimeString()} · ${veh} · ${plate} · ${db} dB · ${area}`;
+document.getElementById('feed').prepend(li);}
+setInterval(honk,3000);honk();
+</script></body></html>
